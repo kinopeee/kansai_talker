@@ -30,8 +30,12 @@ class KansaiTalkerClient:
         """
         self.api_key = api_key or Config.ANTHROPIC_API_KEY
         self.model = model or Config.MODEL_NAME
-        self.max_tokens = max_tokens or Config.MAX_TOKENS
-        self.temperature = temperature or Config.TEMPERATURE
+        self.max_tokens = (
+            max_tokens if max_tokens is not None else Config.MAX_TOKENS
+        )
+        self.temperature = (
+            temperature if temperature is not None else Config.TEMPERATURE
+        )
 
         if not self.api_key:
             raise ValueError("APIキーが設定されていません")

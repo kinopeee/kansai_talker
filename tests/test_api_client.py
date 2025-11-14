@@ -3,8 +3,9 @@ APIクライアントのテスト
 """
 
 import pytest
-from unittest.mock import Mock, MagicMock, patch
+from unittest.mock import Mock, patch
 from src.api_client import KansaiTalkerClient
+from src.config import Config
 
 
 class TestKansaiTalkerClient:
@@ -21,6 +22,7 @@ class TestKansaiTalkerClient:
     def test_init_without_api_key(self, monkeypatch):
         """APIキーがない場合にエラーが発生するかテスト"""
         monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+        monkeypatch.setattr(Config, "ANTHROPIC_API_KEY", None)
         with pytest.raises(ValueError, match="APIキーが設定されていません"):
             KansaiTalkerClient()
 

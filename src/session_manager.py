@@ -14,6 +14,7 @@ class SessionManager:
     # セッション状態のキー
     MESSAGES_KEY = "messages"
     INITIALIZED_KEY = "initialized"
+    VALID_ROLES = {"user", "assistant"}
 
     @staticmethod
     def initialize() -> None:
@@ -48,6 +49,8 @@ class SessionManager:
             content: メッセージ内容
         """
         SessionManager.initialize()
+        if role not in SessionManager.VALID_ROLES:
+            raise ValueError('roleは"user" または "assistant" のいずれかである必要があります')
         st.session_state[SessionManager.MESSAGES_KEY].append(
             {"role": role, "content": content}
         )
@@ -55,6 +58,7 @@ class SessionManager:
     @staticmethod
     def clear_messages() -> None:
         """チャット履歴をクリア"""
+        SessionManager.initialize()
         st.session_state[SessionManager.MESSAGES_KEY] = []
 
     @staticmethod

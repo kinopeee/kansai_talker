@@ -40,7 +40,7 @@ class Config:
         Returns:
             bool: 設定が有効な場合True、そうでない場合False
         """
-        return cls.ANTHROPIC_API_KEY is not None and len(cls.ANTHROPIC_API_KEY) > 0
+        return bool(cls.ANTHROPIC_API_KEY)
 
     @classmethod
     def get_error_message(cls) -> str:

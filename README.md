@@ -54,7 +54,7 @@ kansai-talker/
 ### 1. リポジトリのクローン
 
 ```bash
-git clone https://github.com/yourusername/kansai-talker.git
+git clone https://github.com/kinopeee/kansai-talker.git
 cd kansai-talker
 ```
 
